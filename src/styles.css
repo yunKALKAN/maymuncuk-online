@@ -1,0 +1,112 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme {
+  --color-background: #020914;
+  --color-foreground: #f4f8ff;
+  --color-card: #0b1c30;
+  --color-surface: #071526;
+  --color-elevated: #0f243c;
+  --color-muted: #0f243c;
+  --color-muted-foreground: #8aa4c0;
+  --color-border: #1b3b5c;
+  --color-border-strong: #234b73;
+  --color-primary: #1688ff;
+  --color-primary-foreground: #f4f8ff;
+  --color-accent: #1688ff;
+  --color-accent-foreground: #f4f8ff;
+  --color-ring: #52adff;
+  --color-good: #25d99d;
+  --color-bad: #f07167;
+  --color-steel: #38bdf8;
+  --color-mascot: #c47a3a;
+  --color-mascot-face: #f3e6d4;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius: 12px;
+
+  --shadow-border: 0 0 0 1px color-mix(in oklab, #f4f8ff 8%, transparent);
+  --shadow-border-hover: 0 0 0 1px color-mix(in oklab, #1688ff 35%, transparent);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-micro: 80ms;
+  --motion-quick: 150ms;
+  --motion-fast: 250ms;
+  --motion-medium: 350ms;
+  --motion-slow: 400ms;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  html,
+  body,
+  #app {
+    min-height: 100dvh;
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-image:
+      radial-gradient(circle at 75% 12%, rgba(22, 136, 255, 0.16) 0%, transparent 34%),
+      linear-gradient(180deg, #041324 0%, var(--color-background) 42%);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-primary) 40%, transparent);
+    color: var(--color-foreground);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
