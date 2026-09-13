@@ -1,5 +1,6 @@
 import { FormEvent, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
+import { SocialButtons } from "@/components/auth/social-buttons";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -10,11 +11,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import {
-  GROK_PROVIDERS,
-  authClient,
-  signIn,
-} from "@/lib/auth/client";
+import { authClient } from "@/lib/auth/client";
 import { isEmail } from "@/lib/integration";
 import { createMyBusiness } from "@/lib/server/business";
 import { getSector, SECTORS } from "@/lib/sectors";
@@ -109,9 +106,18 @@ function RegisterForm({
       <DialogHeader>
         <DialogTitle>30 gün ücretsiz deneyin</DialogTitle>
         <DialogDescription>
-          Kart istenmez. İşletme kaydı hesabınızla birlikte oluşur.
+          Kart istenmez. Google, X veya e-posta ile başlayın.
         </DialogDescription>
       </DialogHeader>
+      <SocialButtons onError={(m) => setError(m || null)} />
+      {error ? (
+        <p className="text-sm text-bad" role="alert">
+          {error}
+        </p>
+      ) : null}
+      <p className="text-center text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
+        veya e-posta ile
+      </p>
       <form onSubmit={onSubmit} className="space-y-4">
         <div>
           <Label htmlFor="business">İşletme adı</Label>
@@ -222,9 +228,18 @@ function LoginForm({
       <DialogHeader>
         <DialogTitle>Maymuncuk girişi</DialogTitle>
         <DialogDescription>
-          Kendi işletme kaydınıza bağlanırsınız. Başka tenant görünmez.
+          Google, X veya e-posta. Kendi işletme kaydınıza bağlanırsınız.
         </DialogDescription>
       </DialogHeader>
+      <SocialButtons onError={(m) => setError(m || null)} />
+      {error ? (
+        <p className="text-sm text-bad" role="alert">
+          {error}
+        </p>
+      ) : null}
+      <p className="text-center text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
+        veya e-posta ile
+      </p>
       <form onSubmit={onSubmit} className="space-y-4">
         <div>
           <Label htmlFor="login-id">E-posta</Label>
@@ -256,23 +271,6 @@ function LoginForm({
           {busy ? "Kontrol ediliyor…" : "Giriş yap"}
         </Button>
       </form>
-      <div className="grid gap-2">
-        {GROK_PROVIDERS.map((p) => (
-          <Button
-            key={p.providerId}
-            type="button"
-            variant="outline"
-            onClick={() =>
-              signIn(p.providerId, {
-                callbackURL: "/isletme",
-                errorCallbackURL: "/login",
-              })
-            }
-          >
-            {p.label} ile devam
-          </Button>
-        ))}
-      </div>
       <p className="text-center text-xs text-muted-foreground">
         Hesabın yok mu?{" "}
         <button type="button" className="text-primary" onClick={onSwitch}>

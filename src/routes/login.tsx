@@ -1,15 +1,11 @@
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { createFileRoute, Link, Navigate } from "@tanstack/react-router";
+import { SocialButtons } from "@/components/auth/social-buttons";
 import { BrandMark, Wordmark } from "@/components/brand-mark";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import {
-  GROK_PROVIDERS,
-  authClient,
-  authEnabled,
-  signIn,
-} from "@/lib/auth/client";
+import { authClient, authEnabled } from "@/lib/auth/client";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
 import { isEmail } from "@/lib/integration";
 import { COPYRIGHT } from "@/lib/brand";
@@ -20,6 +16,12 @@ function Login() {
   const { user, isPending } = useCurrentUserState();
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const raw = params.get("error_description") || params.get("error");
+    if (raw) setError(raw);
+  }, []);
 
   if (isPending) {
     return (
@@ -75,6 +77,15 @@ function Login() {
         </div>
         {authEnabled ? (
           <>
+            <SocialButtons onError={(m) => setError(m || null)} />
+            {error ? (
+              <p className="text-sm text-bad" role="alert">
+                {error}
+              </p>
+            ) : null}
+            <p className="text-center text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
+              veya e-posta ile
+            </p>
             <form onSubmit={onSubmit} className="space-y-3">
               <div>
                 <Label htmlFor="email">E-posta</Label>
@@ -107,24 +118,6 @@ function Login() {
                 {busy ? "Kontrol ediliyor…" : "Giriş yap"}
               </Button>
             </form>
-            <div className="space-y-2">
-              {GROK_PROVIDERS.map((p) => (
-                <Button
-                  key={p.providerId}
-                  type="button"
-                  variant="outline"
-                  className="w-full"
-                  onClick={() =>
-                    signIn(p.providerId, {
-                      callbackURL: "/isletme",
-                      errorCallbackURL: "/login",
-                    })
-                  }
-                >
-                  {p.label} ile devam
-                </Button>
-              ))}
-            </div>
           </>
         ) : (
           <p className="text-sm text-muted-foreground">
