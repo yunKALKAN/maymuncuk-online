@@ -5,47 +5,51 @@ import { useUi } from "@/store/ui";
 
 const PLANS = [
   {
-    kicker: "Deneme",
-    title: "99 kuruş",
-    suffix: "/ 30 gün",
-    detail: "Kart gerekmez. Taahhüt yok. 2 işletme dahil. Tüm sektör modüllerini dene.",
+    kicker: "Aylık",
+    title: "399 ₺",
+    suffix: "/ ay",
+    detail: "2 işletme dahil. Tüm sektör modülleri, kasa, stok, Çiko asistan. Taahhüt yok, istediğin an iptal.",
     featured: true,
-    cta: "99 kuruşla başla",
+    cta: "Aylık başla",
     action: "register" as const,
     items: [
-      "2 işletme dahil",
+      "2 işletme / şube dahil",
       "Tüm sektör panelleri",
-      "Temel asistan notları",
-      "E-posta desteği",
+      "Hızlı kasa, POS, stok, Z raporu",
+      "Çiko sesli operatör asistanı",
+      "İstediğin an iptal",
     ],
   },
   {
-    kicker: "Büyüyen işletme",
-    title: "50 USD",
-    suffix: "/ ay tavan",
-    detail: "Şube artsa da aylık toplam asla 50 USD'yi geçmez. Gizli maliyet yok.",
+    kicker: "Yıllık",
+    title: "319 ₺",
+    suffix: "/ ay (yıllık)",
+    detail: "Yıllık öde, 2 ay bedava. Aylık 319 TL'ye düşer. 2 işletme dahil, tavan 50 USD.",
     featured: false,
-    cta: "Tavanı kilitle",
+    cta: "Yıllık kilitle",
     action: "register" as const,
     items: [
+      "Aylığa göre 2 ay bedava",
       "Sınırsız ürün ve stok",
-      "Akıllı hatırlatmalar",
       "Çoklu kullanıcı",
       "MIOS ve SpeakAndGo",
       "Aylık 50 USD tavan garantisi",
     ],
   },
   {
-    kicker: "Etik garanti",
-    title: "Şeffaf",
-    detail: "Fiyat her yerde aynı yazılır. 99 kuruş, 50 USD tavan. Başka rakam yok.",
+    kicker: "Tavan garantisi",
+    title: "Max 50 USD",
+    suffix: "/ ay",
+    detail: "Şube, ajans, reklam motoru eklense bile aylık toplam asla 50 USD'yi geçmez. Gizli maliyet yok.",
     featured: false,
-    cta: "Fiyatı gör",
+    cta: "Tavanı gör",
     action: "register" as const,
     items: [
-      "Tek fiyat, tek tavan",
-      "Sosyal pay oranı onay sonrası",
-      "Topluluk etkinlikleri",
+      "Sınırsız şube eklentisi",
+      "64-72 kanallı reklam otomasyonu",
+      "Etik Yapay Zekâ Akademisi denetimi",
+      "Coğrafi SMS / WhatsApp",
+      "Maksimum 50 USD / ay tavan",
     ],
   },
 ];
@@ -61,11 +65,11 @@ export function Pricing() {
           Şeffaf fiyat
         </p>
         <h2 className="mt-1 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
-          99 kuruşla başla, 50 USD tavanla büyü
+          399 TL/ay, 319 TL/yıl, 50 USD tavan
         </h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          İlk 30 gün 99 kuruş. 2 işletme dahil. Ciron ne kadar katlanırsa katlansın
-          aylık toplam 50 USD'yi aşmaz.
+          2 işletme dahil. Ciron ne kadar katlanırsa katlansın aylık toplam 50
+          USD'yi aşmaz. Gizli maliyet, küçük punto yok.
         </p>
       </div>
       <div className="grid gap-4 md:grid-cols-3">
