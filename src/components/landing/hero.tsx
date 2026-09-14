@@ -1,4 +1,4 @@
-import { ArrowRight, Heart, Layers, LayoutGrid, Timer, TrendingUp } from "lucide-react";
+import { ArrowRight, Layers, LayoutGrid, Timer, TrendingUp } from "lucide-react";
 import { toast } from "sonner";
 import { BrandMark } from "@/components/brand-mark";
 import { GlobeCanvas } from "@/components/globe-canvas";
@@ -23,9 +23,9 @@ const STATS = [
     detail: "Hazır panel şablonları",
   },
   {
-    icon: Heart,
-    title: "Etik fon",
-    detail: "Pay oranı onay bekliyor",
+    icon: TrendingUp,
+    title: "50 USD tavan",
+    detail: "Şube artsa da tavan sabit",
   },
 ];
 
@@ -50,12 +50,12 @@ export function Hero() {
           </h1>
           <p className="mx-auto max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg lg:mx-0">
             İşletmeler için yapay zekâ destekli hazır paneller, akıllı yönetim
-            araçları ve ölçülebilir sonuçlar. Maymuncuk, KOBİ’nizi büyütmek için
-            tasarlandı.
+            araçları ve ölçülebilir sonuçlar. Maymuncuk, KOBİ'nizi büyütmek için
+            tasarlandı. Aylık 399 TL, yıllık 319 TL, tavan 50 USD.
           </p>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-center lg:justify-start">
             <Button size="lg" onClick={() => openAuth("register")}>
-              30 gün ücretsiz başla
+              399 TL ile başla
               <ArrowRight className="ml-0.5" />
             </Button>
             <Button size="lg" variant="outline" asChild>
