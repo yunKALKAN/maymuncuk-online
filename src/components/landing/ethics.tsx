@@ -44,7 +44,7 @@ export function Ethics() {
             <Award className="mx-auto mb-3 size-8 text-primary" />
             <p className="font-display text-2xl font-semibold">Sosyal pay hedefi</p>
             <p className="mt-2 mb-5 text-sm text-muted-foreground">
-              Kesin oran şirket onayı sonrası production’a işlenir. Bu kart bir
+              Kesin oran şirket onayı sonrası production'a işlenir. Bu kart bir
               taahhüt oranı kilitlemez.
             </p>
             <Button
