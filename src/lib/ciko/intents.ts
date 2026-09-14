@@ -36,7 +36,7 @@ export function matchCikoIntent(text: string, ctx: CikoContext): CikoTurn | null
   if (hit(t, ["etik", "sosyal pay", "sosyal fon", "yüzde 5", "%5"])) {
     return {
       reply:
-        "Sosyal pay bir hedef. Kesin oran şirket onayı sonrası production’a işlenir; ben onu kilitli bir kural gibi söylemem.",
+        "Sosyal pay bir hedef. Kesin oran şirket onayı sonrası production'a işlenir; ben onu kilitli bir kural gibi söylemem.",
       action: "none",
       sectorId: null,
       moduleId: null,
@@ -56,7 +56,7 @@ export function matchCikoIntent(text: string, ctx: CikoContext): CikoTurn | null
     }
     if (hit(t, ["kayıt", "kayit", "ücretsiz", "ucretsiz", "30 gün", "30 gun", "başla", "basla", "deneme"])) {
       return {
-        reply: "30 gün ücretsiz denemeyi açıyorum. Kart istemiyoruz.",
+        reply: "Kayıt ekranını açıyorum. 399 TL/ay, 2 işletme dahil, 50 USD tavan.",
         action: "open_register",
         sectorId,
         moduleId: null,
@@ -65,7 +65,8 @@ export function matchCikoIntent(text: string, ctx: CikoContext): CikoTurn | null
     }
     if (hit(t, ["fiyat", "ücret", "ucret", "ne kadar", "kaç para", "kac para", "abonelik"])) {
       return {
-        reply: "Fiyat bölümüne götürüyorum. İlk 30 gün ücretsiz, sonra sembolik aylık.",
+        reply:
+          "Fiyat bölümüne götürüyorum. Aylık 399 TL, yıllık 319 TL, 2 işletme dahil, tavan 50 USD.",
         action: "open_pricing",
         sectorId: null,
         moduleId: null,
@@ -75,7 +76,7 @@ export function matchCikoIntent(text: string, ctx: CikoContext): CikoTurn | null
     if (hit(t, ["anlat", "nasıl çalış", "nasil calis", "sistem", "nedir", "ne işe", "ne ise"])) {
       return {
         reply:
-          "Maymuncuk, işletmenin konuşarak kullanabildiği işletim sistemi. Sen konuşursun, ben anlarım, ilgili paneli açarım. Akıllı Panel Bulucu’yu kullanarak sektörünü seçebilirsin.",
+          "Maymuncuk, işletmenin konuşarak kullanabildiği işletim sistemi. Sen konuşursun, ben anlarım, ilgili paneli açarım. Akıllı Panel Bulucu'yu kullanarak sektörünü seçebilirsin.",
         action: "explain",
         sectorId: null,
         moduleId: null,
@@ -93,7 +94,7 @@ export function matchCikoIntent(text: string, ctx: CikoContext): CikoTurn | null
     }
     if (hit(t, ["demo", "örnek", "ornek", "göster", "goster", "dene"])) {
       return {
-        reply: "Örnek paneli açıyorum. Rakamlar demodu; gerçek çalışma alanı SpeakAndGoPanel’de.",
+        reply: "Örnek paneli açıyorum. Rakamlar demodu; gerçek çalışma alanı SpeakAndGoPanel'de.",
         action: "open_demo",
         sectorId: sectorId ?? "market",
         moduleId: null,
@@ -117,8 +118,8 @@ export function matchCikoIntent(text: string, ctx: CikoContext): CikoTurn | null
     ) {
       return {
         reply: sectorId
-          ? `Akıllı Panel Bulucu’yu kullanarak ${sectorId === "market" ? "Market / Perakende" : "seçtiğin sektör"} panelini açıyorum.`
-          : "Akıllı Panel Bulucu’yu kullanarak sana uygun paneli gösteriyorum. Sektörünü söylemen yeterli.",
+          ? `Akıllı Panel Bulucu'yu kullanarak ${sectorId === "market" ? "Market / Perakende" : "seçtiğin sektör"} panelini açıyorum.`
+          : "Akıllı Panel Bulucu'yu kullanarak sana uygun paneli gösteriyorum. Sektörünü söylemen yeterli.",
         action: "open_finder",
         sectorId,
         moduleId: null,
