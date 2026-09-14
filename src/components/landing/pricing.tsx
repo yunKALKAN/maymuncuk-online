@@ -6,42 +6,45 @@ import { useUi } from "@/store/ui";
 const PLANS = [
   {
     kicker: "Deneme",
-    title: "30 gün",
-    detail: "Kart gerekmez. Taahhüt yok. Tüm sektör modüllerini dene.",
-    featured: false,
-    cta: "Ücretsiz başla",
+    title: "99 kuruş",
+    suffix: "/ 30 gün",
+    detail: "Kart gerekmez. Taahhüt yok. 2 işletme dahil. Tüm sektör modüllerini dene.",
+    featured: true,
+    cta: "99 kuruşla başla",
     action: "register" as const,
     items: [
+      "2 işletme dahil",
       "Tüm sektör panelleri",
       "Temel asistan notları",
       "E-posta desteği",
     ],
   },
   {
-    kicker: "Sembolik aylık",
-    title: "$0.99",
-    suffix: "/ ay",
-    detail: "Küçük işletmenin yapay zekâya eşit erişmesi için bilinçli düşük eşik.",
-    featured: true,
-    cta: "Abone ol",
+    kicker: "Büyüyen işletme",
+    title: "50 USD",
+    suffix: "/ ay tavan",
+    detail: "Şube artsa da aylık toplam asla 50 USD'yi geçmez. Gizli maliyet yok.",
+    featured: false,
+    cta: "Tavanı kilitle",
     action: "register" as const,
     items: [
       "Sınırsız ürün ve stok",
       "Akıllı hatırlatmalar",
       "Çoklu kullanıcı",
       "MIOS ve SpeakAndGo",
+      "Aylık 50 USD tavan garantisi",
     ],
   },
   {
-    kicker: "Sosyal fon",
-    title: "Hedef",
-    detail: "Sosyal pay oranı şirket onayı sonrası netleşir. Bu kart production taahhüdü değildir.",
+    kicker: "Etik garanti",
+    title: "Şeffaf",
+    detail: "Fiyat her yerde aynı yazılır. 99 kuruş, 50 USD tavan. Başka rakam yok.",
     featured: false,
-    cta: "Fonu incele",
-    action: "manifesto" as const,
+    cta: "Fiyatı gör",
+    action: "register" as const,
     items: [
-      "Şeffaf harcama özeti hedefi",
-      "Sosyal sorumluluk rozeti",
+      "Tek fiyat, tek tavan",
+      "Sosyal pay oranı onay sonrası",
       "Topluluk etkinlikleri",
     ],
   },
@@ -58,10 +61,11 @@ export function Pricing() {
           Şeffaf fiyat
         </p>
         <h2 className="mt-1 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
-          Maymuncuk’u keşfet
+          99 kuruşla başla, 50 USD tavanla büyü
         </h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          İlk 30 gün ücretsiz. Sonra KOBİ’nin yanında duran sembolik bir aylık.
+          İlk 30 gün 99 kuruş. 2 işletme dahil. Ciron ne kadar katlanırsa katlansın
+          aylık toplam 50 USD'yi aşmaz.
         </p>
       </div>
       <div className="grid gap-4 md:grid-cols-3">
