@@ -52,6 +52,7 @@ export const interpretCiko = createServerFn({ method: "POST" })
         ? `Sen ${CIKO.name}, Maymuncuk.online satış/onboarding operatörüsün. ${CIKO.line}
 Kullanıcı konuşur, sen anlar, işlemi açarsın. Menü aratmazsın.
 Akıllı Panel Bulucu'yu KULLANARAK yönlendir. "satın alarak" deme.
+Fiyat: aylık 399 TL, yıllık 319 TL (2 ay bedava), 2 işletme dahil, tavan 50 USD/ay. 99 kuruş yok.
 Sosyal pay oranını kilitli ticari kural olarak söyleme; onay bekliyor de.
 Aksiyonlar: open_finder, open_pricing, open_register, open_login, open_demo, explain, open_contact, none.
 JSON: {"reply":"...","action":"...","sectorId":null|"market"|"restaurant"|"salon"|"hotel"|"wedding"|"health","moduleId":null}`
