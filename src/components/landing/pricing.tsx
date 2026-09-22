@@ -1,6 +1,9 @@
 import { Check } from "lucide-react";
+import { useState } from "react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { startPanelHandoff } from "@/lib/server/handoff";
 import { useUi } from "@/store/ui";
 
 const PLANS = [
@@ -11,7 +14,7 @@ const PLANS = [
     detail: "2 işletme dahil. Tüm sektör modülleri, kasa, stok, Çiko asistan. Taahhüt yok, istediğin an iptal.",
     featured: true,
     cta: "Aylık başla",
-    action: "register" as const,
+    sectorKey: "market" as const,
     items: [
       "2 işletme / şube dahil",
       "Tüm sektör panelleri",
@@ -27,7 +30,7 @@ const PLANS = [
     detail: "Yıllık öde, 2 ay bedava. Aylık 319 TL'ye düşer. 2 işletme dahil, tavan 50 USD.",
     featured: false,
     cta: "Yıllık kilitle",
-    action: "register" as const,
+    sectorKey: "market" as const,
     items: [
       "Aylığa göre 2 ay bedava",
       "Sınırsız ürün ve stok",
@@ -43,7 +46,7 @@ const PLANS = [
     detail: "Şube, ajans, reklam motoru eklense bile aylık toplam asla 50 USD'yi geçmez. Gizli maliyet yok.",
     featured: false,
     cta: "Tavanı gör",
-    action: "register" as const,
+    sectorKey: "market" as const,
     items: [
       "Sınırsız şube eklentisi",
       "64-72 kanallı reklam otomasyonu",
@@ -57,6 +60,33 @@ const PLANS = [
 export function Pricing() {
   const openAuth = useUi((s) => s.openAuth);
   const setManifesto = useUi((s) => s.setManifesto);
+  const [busyKey, setBusyKey] = useState<string | null>(null);
+
+  const start = async (sectorKey: string, label: string) => {
+    setBusyKey(label);
+    try {
+      const res = await startPanelHandoff({ data: { sectorKey } });
+      if (!res.configured || !res.token || !res.url) {
+        toast.info("Panel henüz bağlı değil", {
+          description:
+            res.reason ??
+            "PANEL_HANDOFF_URL ve PANEL_HANDOFF_SECRET ayarla. Şimdilik kayıtla devam.",
+        });
+        openAuth("register");
+        return;
+      }
+      const target = new URL(res.url);
+      target.searchParams.set("handoff", res.token);
+      window.location.assign(target.toString());
+    } catch (err) {
+      toast.error("Panel başlatılamadı", {
+        description: err instanceof Error ? err.message : "Tekrar dene.",
+      });
+      openAuth("register");
+    } finally {
+      setBusyKey(null);
+    }
+  };
 
   return (
     <section id="fiyat" className="scroll-mt-20 mx-auto max-w-6xl px-4 py-20 sm:px-6">
@@ -111,13 +141,14 @@ export function Pricing() {
             <Button
               className="mt-auto w-full"
               variant={plan.featured ? "default" : "outline"}
+              disabled={busyKey !== null}
               onClick={() =>
-                plan.action === "manifesto"
+                plan.kicker === "Tavan garantisi"
                   ? setManifesto(true)
-                  : openAuth("register")
+                  : start(plan.sectorKey, plan.cta)
               }
             >
-              {plan.cta}
+              {busyKey === plan.cta ? "Bağlanıyor…" : plan.cta}
             </Button>
           </div>
         ))}
