@@ -1,9 +1,11 @@
 import { ArrowRight, Layers, LayoutGrid, Timer, TrendingUp } from "lucide-react";
+import { useState } from "react";
 import { toast } from "sonner";
 import { BrandMark } from "@/components/brand-mark";
 import { GlobeCanvas } from "@/components/globe-canvas";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { startPanelHandoff } from "@/lib/server/handoff";
 import { useUi } from "@/store/ui";
 
 const STATS = [
@@ -31,6 +33,33 @@ const STATS = [
 
 export function Hero() {
   const openAuth = useUi((s) => s.openAuth);
+  const [busy, setBusy] = useState(false);
+
+  const start = async () => {
+    setBusy(true);
+    try {
+      const res = await startPanelHandoff({ data: { sectorKey: "market" } });
+      if (!res.configured || !res.token || !res.url) {
+        toast.info("Panel henüz bağlı değil", {
+          description:
+            res.reason ??
+            "PANEL_HANDOFF_URL ve PANEL_HANDOFF_SECRET ayarla. Şimdilik kayıtla devam.",
+        });
+        openAuth("register");
+        return;
+      }
+      const target = new URL(res.url);
+      target.searchParams.set("handoff", res.token);
+      window.location.assign(target.toString());
+    } catch (err) {
+      toast.error("Panel başlatılamadı", {
+        description: err instanceof Error ? err.message : "Tekrar dene.",
+      });
+      openAuth("register");
+    } finally {
+      setBusy(false);
+    }
+  };
 
   return (
     <section id="anasayfa" className="relative scroll-mt-24">
@@ -54,8 +83,8 @@ export function Hero() {
             tasarlandı. Aylık 399 TL, yıllık 319 TL, tavan 50 USD.
           </p>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-center lg:justify-start">
-            <Button size="lg" onClick={() => openAuth("register")}>
-              399 TL ile başla
+            <Button size="lg" onClick={start} disabled={busy}>
+              {busy ? "Bağlanıyor…" : "399 TL ile başla"}
               <ArrowRight className="ml-0.5" />
             </Button>
             <Button size="lg" variant="outline" asChild>
