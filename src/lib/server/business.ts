@@ -55,11 +55,6 @@ function mapRow(row: {
   };
 }
 
-const BUSINESS_COLS = `
-      id, tenant_id, name, sector_id, contact, panel_key, modules,
-      trial_ends_at, provisioned_at, created_at
-`;
-
 export const getMyBusiness = createServerFn({ method: "GET" })
   .middleware([authMiddleware])
   .handler(async ({ context }) => {
@@ -78,7 +73,6 @@ export const getMyBusiness = createServerFn({ method: "GET" })
       provisioned_at: string | null;
       created_at: string;
     }>`
-      select ${sql.query ? BUSINESS_COLS : null}
       select id, tenant_id, name, sector_id, contact, panel_key, modules,
              trial_ends_at, provisioned_at, created_at
       from businesses
@@ -110,7 +104,9 @@ export const createMyBusiness = createServerFn({ method: "POST" })
     const contract = getPanelContract(data.sectorId);
     const tenantId = crypto.randomUUID();
     const businessId = crypto.randomUUID();
-    const trialEndsAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
+    const trialEndsAt = new Date(
+      Date.now() + 30 * 24 * 60 * 60 * 1000,
+    ).toISOString();
     const modules = contract.modules.map((m) => m.id);
     const now = new Date().toISOString();
 
