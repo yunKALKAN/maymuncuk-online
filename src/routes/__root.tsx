@@ -1,6 +1,7 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
+import { EcosystemBar } from "@/components/ecosystem-bar";
 import appCss from "../styles.css?url";
 
 const APP_NAME = "Maymuncuk";
@@ -42,6 +43,7 @@ export const Route = createRootRoute({
       </head>
       <body>
         <PreviewHostBridge />
+        <EcosystemBar />
         <AuthProvider>
           <Outlet />
         </AuthProvider>
