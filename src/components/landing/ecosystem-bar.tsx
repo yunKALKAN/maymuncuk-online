@@ -1,7 +1,12 @@
 const ITEMS = [
-  { name: "SpeakAndGo", tag: "Sesli asistan" },
-  { name: "MIOS", tag: "İşletim katmanı" },
-  { name: "MucizeWORK", tag: "Çatı ekosistem" },
+  { name: "Maymuncuk", href: "https://maymuncuk.online", tag: "Kapı" },
+  { name: "MIOS", href: "https://mios.company", tag: "İşletim katmanı" },
+  { name: "MucizeWORK", href: "https://mucizework.com", tag: "Çatı ekosistem" },
+  { name: "Web6XIS", href: "https://web6xis.com", tag: "Altyapı" },
+  { name: "MucizeGPT", href: "https://mucizegpt.com.tr", tag: "Yapay zekâ" },
+  { name: "SpeakAndGo", href: "https://speakandgo.com.tr", tag: "Sesli asistan" },
+  { name: "DriverLoad", href: "https://driverload.com.tr", tag: "Sürücü" },
+  { name: "ChatMIOS", href: "https://chatmios.fun", tag: "Sohbet" },
 ];
 
 export function EcosystemBar() {
@@ -14,13 +19,18 @@ export function EcosystemBar() {
               {i > 0 ? (
                 <span className="hidden h-4 w-px bg-border sm:block" />
               ) : null}
-              <div className="flex items-center gap-2">
+              <a
+                href={item.href}
+                target="_blank"
+                rel="noopener"
+                className="flex items-center gap-2"
+              >
                 <span className="size-2 rounded-full bg-primary" />
                 <span className="text-sm font-semibold">{item.name}</span>
                 <span className="rounded-sm bg-elevated px-1.5 py-0.5 text-xs text-muted-foreground">
                   {item.tag}
                 </span>
-              </div>
+              </a>
             </div>
           ))}
         </div>
