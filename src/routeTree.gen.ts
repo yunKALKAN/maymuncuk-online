@@ -15,6 +15,7 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as MarkaRouteImport } from './routes/marka'
 import { Route as PanelRouteImport } from './routes/panel'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
+import { Route as ApiMiosHandoffRouteImport } from './routes/api/mios/handoff'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -46,6 +47,11 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiMiosHandoffRoute = ApiMiosHandoffRouteImport.update({
+  id: '/api/mios/handoff',
+  path: '/api/mios/handoff',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -54,6 +60,7 @@ export interface FileRoutesByFullPath {
   '/marka': typeof MarkaRoute
   '/panel': typeof PanelRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/mios/handoff': typeof ApiMiosHandoffRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -62,6 +69,7 @@ export interface FileRoutesByTo {
   '/marka': typeof MarkaRoute
   '/panel': typeof PanelRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/mios/handoff': typeof ApiMiosHandoffRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -71,12 +79,13 @@ export interface FileRoutesById {
   '/marka': typeof MarkaRoute
   '/panel': typeof PanelRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/mios/handoff': typeof ApiMiosHandoffRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/isletme' | '/login' | '/marka' | '/panel' | '/api/auth/$'
+  fullPaths: '/' | '/isletme' | '/login' | '/marka' | '/panel' | '/api/auth/$' | '/api/mios/handoff'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/isletme' | '/login' | '/marka' | '/panel' | '/api/auth/$'
+  to: '/' | '/isletme' | '/login' | '/marka' | '/panel' | '/api/auth/$' | '/api/mios/handoff'
   id:
     | '__root__'
     | '/'
@@ -85,6 +94,7 @@ export interface FileRouteTypes {
     | '/marka'
     | '/panel'
     | '/api/auth/$'
+    | '/api/mios/handoff'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -94,6 +104,7 @@ export interface RootRouteChildren {
   MarkaRoute: typeof MarkaRoute
   PanelRoute: typeof PanelRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
+  ApiMiosHandoffRoute: typeof ApiMiosHandoffRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -140,6 +151,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/mios/handoff': {
+      id: '/api/mios/handoff'
+      path: '/api/mios/handoff'
+      fullPath: '/api/mios/handoff'
+      preLoaderRoute: typeof ApiMiosHandoffRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -150,6 +168,7 @@ const rootRouteChildren: RootRouteChildren = {
   MarkaRoute: MarkaRoute,
   PanelRoute: PanelRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
+  ApiMiosHandoffRoute: ApiMiosHandoffRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
