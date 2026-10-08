@@ -36,3 +36,9 @@ npm run dev
 - Google / X, Grok auth broker kimliği olmadan çalışmaz.
 - `PANEL_HANDOFF_URL` boşken SpeakAndGoPanel’e sahte yönlendirme yoktur.
 - Çiko model katmanı için `XAI_API_KEY` opsiyoneldir.
+
+## HAKMOTOR handoff
+
+Oturum açmış üye `POST /api/mios/handoff` çağırır. Tenant üyeliği yoksa 403. `MAYMUNCUK_HANDOFF_SECRET` yoksa 503.
+
+Yanıt gövdesi HAKMOTOR sözleşmesidir: `actorId`, `tenantId`, `issuedAt`, `exp`, `nonce`. İmza hem gövdede hem `x-maymuncuk-signature` başlığındadır. HMAC-SHA256, kanonik metin `actorId|tenantId|issuedAt|exp|nonce`. Ömür 15 dakika. Bu başlık konsey yetkisi değildir.
