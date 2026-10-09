@@ -10,7 +10,6 @@ import { Hero } from "@/components/landing/hero";
 import { HowItWorks } from "@/components/landing/how-it-works";
 import { PanelsGrid } from "@/components/landing/panels-grid";
 import { Pricing } from "@/components/landing/pricing";
-import { SectorFinder } from "@/components/landing/sector-finder";
 import { SiteFooter } from "@/components/landing/site-footer";
 import { SiteHeader } from "@/components/landing/site-header";
 import { useWorkspace } from "@/store/workspace";
@@ -30,7 +29,6 @@ function Home() {
       <main>
         <Hero />
         <EcosystemBar />
-        <SectorFinder />
         <PanelsGrid />
         <HowItWorks />
         <Ethics />
