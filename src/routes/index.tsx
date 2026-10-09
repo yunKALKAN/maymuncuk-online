@@ -4,34 +4,37 @@ export const Route = createFileRoute("/")({ component: Home });
 
 function Home() {
   return (
-    <div className="min-h-dvh bg-gradient-to-br from-amber-50 via-orange-50 to-rose-50 text-stone-900">
-      <header className="flex items-center justify-between px-6 py-4">
+    <div className="min-h-dvh bg-[#f6f1e8] text-[#1c1915]">
+      <header className="mx-auto flex h-16 w-[min(1040px,92%)] items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-orange-500 to-rose-500 text-xl font-bold text-white">M</div>
-          <span className="text-lg font-semibold tracking-tight">Maymuncuk</span>
+          <img src="/logo-mark.jpg" alt="Maymuncuk" className="h-11 w-11 rounded-2xl object-cover" />
+          <div>
+            <p className="text-sm font-semibold">Maymuncuk</p>
+            <p className="text-xs text-[#9a3412]">MucizeWORK ekosistemi</p>
+          </div>
         </div>
-        <Link to="/login" className="rounded-full bg-stone-900 px-5 py-2 text-sm font-medium text-white hover:bg-stone-800">Giriş</Link>
+        <Link to="/login" className="rounded-full bg-[#9a3412] px-4 py-2 text-sm font-semibold text-white">
+          Giriş yap
+        </Link>
       </header>
-
-      <main className="mx-auto max-w-5xl px-6 py-16 text-center">
-        <h1 className="text-4xl font-bold leading-tight sm:text-5xl">
-          Maymuncuk Çoklu İşletim Sistemine<br />
-          <span className="bg-gradient-to-r from-orange-500 to-rose-500 bg-clip-text text-transparent">Hoş Geldiniz</span>
-        </h1>
-
-        <div className="mt-10 flex justify-center gap-4">
-          <div className="h-40 w-40 rounded-2xl bg-gradient-to-br from-orange-200 to-rose-200 shadow-lg" />
-          <div className="h-40 w-40 rounded-2xl bg-gradient-to-br from-amber-200 to-orange-300 shadow-lg" />
+      <main className="mx-auto grid w-[min(1040px,92%)] items-center gap-10 py-16 lg:grid-cols-2">
+        <div>
+          <h1 className="text-4xl font-semibold leading-tight sm:text-5xl">
+            Maymuncuk çoklu işletim sistemine hoş geldin.
+          </h1>
+          <p className="mt-4 max-w-xl text-lg text-[#57534e]">
+            Market, restoran, kuaför ve otel için panel açar. Kasa, stok, randevu ve oda tek yerde durur.
+          </p>
+          <div className="mt-8 flex gap-3">
+            <Link to="/muazzam" className="rounded-full bg-[#9a3412] px-5 py-3 text-sm font-semibold text-white">
+              Panelleri aç
+            </Link>
+            <Link to="/login" className="rounded-full border border-[#e7e5e4] bg-white px-5 py-3 text-sm font-semibold">
+              Giriş yap
+            </Link>
+          </div>
         </div>
-
-        <p className="mx-auto mt-10 max-w-2xl text-lg text-stone-600">
-          Maymuncuk, birden fazla işletmeyi tek panelden yönetmeni sağlar: kasa, stok, randevu ve oda yönetimi. Sektörüne uygun panelleri aç, işletmeni büyüt.
-        </p>
-
-        <div className="mt-10 flex flex-wrap justify-center gap-4">
-          <Link to="/muazzam" className="rounded-full bg-gradient-to-r from-orange-500 to-rose-500 px-8 py-3 text-sm font-semibold text-white shadow-lg hover:opacity-90">Panelleri aç</Link>
-          <Link to="/login" className="rounded-full border border-stone-300 bg-white px-8 py-3 text-sm font-semibold text-stone-800 hover:bg-stone-50">Kayıt ol / Giriş</Link>
-        </div>
+        <img src="/logo-hero.jpg" alt="Maymuncuk" className="w-full rounded-3xl object-cover" />
       </main>
     </div>
   );
