@@ -1,7 +1,6 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
-import { EcosystemBar } from "@/components/ecosystem-bar";
 import appCss from "../styles.css?url";
 
 const APP_NAME = "Maymuncuk";
@@ -15,9 +14,9 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "Maymuncuk.online — KOBİ’ler için yapay zekâ destekli işletim sistemi. Sektöre özel paneller, 30 gün ücretsiz deneme.",
+          "Maymuncuk çoklu işletim sistemi. Market, restoran, kuaför ve otel paneli.",
       },
-      { name: "theme-color", content: "#020914" },
+      { name: "theme-color", content: "#f6f1e8" },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
@@ -43,7 +42,6 @@ export const Route = createRootRoute({
       </head>
       <body>
         <PreviewHostBridge />
-        <EcosystemBar />
         <AuthProvider>
           <Outlet />
         </AuthProvider>
